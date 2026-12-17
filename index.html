@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookMyShowcase — Online Event Ticket Booking</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="BookMyShowcase Home">
+        <span class="brand-badge" aria-hidden="true">BMS</span>
+        <span class="brand-text">BookMy<strong>Showcase</strong></span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <span class="nav-pill">Instant E-Tickets</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Hero Intro -->
+      <section class="hero-banner">
+        <p class="eyebrow">Online Event Ticket Booking</p>
+        <h1>Reserve your seat at the next big showcase.</h1>
+        <p class="hero-subtitle">
+          Pick an event, choose your tickets, watch your total update live, and get your instant confirmation pass.
+        </p>
+      </section>
+
+      <!-- Quick Event Showcase Strip (Clickable Cards synced with Dropdown) -->
+      <section class="events-showcase" aria-label="Featured Events">
+        <div class="section-heading">
+          <h2>Featured Events</h2>
+          <span class="hint-text">Click an event card or select from the form below</span>
+        </div>
+        <div class="event-cards" id="eventCards">
+          <!-- Populated dynamically from js/app.js so prices & labels stay in a single source of truth -->
+        </div>
+      </section>
+
+      <!-- Two-Column Booking Workspace -->
+      <section class="booking-grid" aria-label="Ticket Booking Form and Live Summary">
+        <!-- Booking Form Card -->
+        <div class="card form-card">
+          <div class="card-header">
+            <h2>Book Your Tickets</h2>
+            <p>Fill in your details to generate your booking confirmation.</p>
+          </div>
+
+          <form id="bookingForm" novalidate>
+            <!-- Attendee Name -->
+            <div class="form-group">
+              <label for="customerName">Full Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                placeholder="e.g., Harish A"
+                autocomplete="name"
+                required
+                minlength="2"
+                maxlength="80"
+              />
+              <small class="error-message" id="nameError" role="alert"></small>
+            </div>
+
+            <!-- Event Type -->
+            <div class="form-group">
+              <label for="eventType">Event Type <span class="required">*</span></label>
+              <select id="eventType" name="eventType" required>
+                <option value="">-- Choose an event --</option>
+                <!-- Options populated dynamically by js/app.js -->
+              </select>
+              <small class="error-message" id="eventError" role="alert"></small>
+            </div>
+
+            <!-- Number of Tickets -->
+            <div class="form-group">
+              <label for="ticketCount">Number of Tickets <span class="required">*</span></label>
+              <div class="stepper">
+                <button
+                  type="button"
+                  class="stepper-btn"
+                  id="decreaseTickets"
+                  aria-label="Decrease number of tickets"
+                >−</button>
+                <input
+                  type="number"
+                  id="ticketCount"
+                  name="ticketCount"
+                  value="1"
+                  min="1"
+                  max="10"
+                  step="1"
+                  required
+                />
+                <button
+                  type="button"
+                  class="stepper-btn"
+                  id="increaseTickets"
+                  aria-label="Increase number of tickets"
+                >+</button>
+              </div>
+              <small class="field-help">Maximum 10 tickets per booking.</small>
+              <small class="error-message" id="ticketsError" role="alert"></small>
+            </div>
+
+            <!-- Mobile / Inline Cost Banner for smaller screens -->
+            <div class="inline-total-bar" aria-live="polite">
+              <span>Estimated Total</span>
+              <strong id="inlineTotal">₹0</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Confirm &amp; Book Tickets
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Order Summary Card -->
+        <aside class="card summary-card" aria-live="polite" aria-label="Booking Summary">
+          <div class="card-header">
+            <h2>Live Cost Summary</h2>
+            <p>Calculated dynamically as you select options.</p>
+          </div>
+
+          <div class="summary-event-preview" id="summaryPreview">
+            <span class="event-tag" id="summaryTag">No Event Selected</span>
+            <h3 id="summaryEventTitle">Select an event type</h3>
+            <p class="summary-meta" id="summaryEventMeta">Choose an event from the form or cards to view venue and pricing details.</p>
+          </div>
+
+          <dl class="cost-breakdown">
+            <div class="breakdown-row">
+              <dt>Attendee</dt>
+              <dd id="summaryName">—</dd>
+            </div>
+            <div class="breakdown-row">
+              <dt>Price per Ticket</dt>
+              <dd id="summaryUnitPrice">₹0</dd>
+            </div>
+            <div class="breakdown-row">
+              <dt>Number of Tickets</dt>
+              <dd id="summaryQuantity">1</dd>
+            </div>
+            <div class="breakdown-row">
+              <dt>Calculation</dt>
+              <dd id="summaryFormula">₹0 × 1</dd>
+            </div>
+            <div class="breakdown-row total-row">
+              <dt>Total Booking Cost</dt>
+              <dd id="summaryTotal">₹0</dd>
+            </div>
+          </dl>
+
+          <div class="summary-note">
+            No hidden convenience fees. Instant confirmation pass generated upon submission.
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 BookMyShowcase. Built with HTML, CSS &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
